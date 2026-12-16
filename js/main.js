@@ -9,7 +9,7 @@ function lp(){fc.clearRect(0,0,fx.width,fx.height);P=P.filter(p=>p.l>0);P.forEac
 function show(k){for(let i=0;i<(reduce?2:k);i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.15+Math.random()*.4)),i*380)}
 rs();addEventListener("resize",()=>{rs();tw(0)});tw(0);lp();
 /* happy birthday melody (public domain) */
-let ac;function play(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const N={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:466.2,c:523.3},m=[["C",.75],["C",.25],["D",1],["C",1],["F",1],["E",2],["C",.75],["C",.25],["D",1],["C",1],["G",1],["F",2],["C",.75],["C",.25],["c",1],["A",1],["F",1],["E",1],["D",1],["B",.75],["B",.25],["A",1],["F",1],["G",1],["F",2]];let t=ac.currentTime+.1;m.forEach(([k,d])=>{const o=ac.createOscillator(),g=ac.createGain(),l=d*.42;o.type="triangle";o.frequency.value=N[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+l+.05);t+=l})}catch(e){}}
+let ac,cur=null,songOn=false;function stopMelody(){try{if(cur){cur.gain.setValueAtTime(0,ac.currentTime);cur.disconnect();cur=null}}catch(e){}}function play(){if(songOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();stopMelody();cur=ac.createGain();cur.connect(ac.destination);const N={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:466.2,c:523.3},m=[["C",.75],["C",.25],["D",1],["C",1],["F",1],["E",2],["C",.75],["C",.25],["D",1],["C",1],["G",1],["F",2],["C",.75],["C",.25],["c",1],["A",1],["F",1],["E",1],["D",1],["B",.75],["B",.25],["A",1],["F",1],["G",1],["F",2]];let t=ac.currentTime+.1;m.forEach(([k,d])=>{const o=ac.createOscillator(),g=ac.createGain(),l=d*.42;o.type="triangle";o.frequency.value=N[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(cur);o.start(t);o.stop(t+l+.05);t+=l})}catch(e){}}
 /* seal */
 let done=false;
 function opn(){if(done)return;done=true;$("env").classList.add("open");const r=$("env").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.6,60);play();show(7);
@@ -50,6 +50,13 @@ $("again").onclick=()=>{play();show(8)};
 const L=document.createElement("div");L.id="lock";L.innerHTML='<div><p class="it">Not just yet…</p><h2>A letter is waiting</h2><p class="lede" id="cd"></p></div>';document.body.appendChild(L);document.body.style.overflow="hidden";
 const tk=()=>{const d=t-Date.now();if(d<=0){L.remove();document.body.style.overflow="";return}const s=Math.floor(d/1e3);$("cd").textContent=Math.floor(s/86400)+"d "+Math.floor(s%86400/3600)+"h "+Math.floor(s%3600/60)+"m "+s%60+"s";setTimeout(tk,1000)};tk()})();
 
-/* our song: YouTube player */
+/* our song: hidden YouTube player, controlled by the Play button */
+let yp=null,ypReady=false,want=false;
 $("ytl").href="https://www.youtube.com/watch?v="+C.songId;
-$("playSong").onclick=function(){const w=$("yt");if(!w.firstChild){const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+C.songId+"?autoplay=1&playsinline=1&rel=0";f.allow="autoplay; encrypted-media; picture-in-picture";f.title="Hey Wena";f.setAttribute("allowfullscreen","");w.appendChild(f)}document.querySelector(".vin").classList.add("go");this.textContent="Playing for you…"};
+function songUI(on){songOn=on;document.querySelector(".vin").classList.toggle("go",on);$("playSong").textContent=on?"Pause our song":"Play our song"}
+window.onYouTubeIframeAPIReady=function(){yp=new YT.Player("ytp",{videoId:C.songId,width:"220",height:"220",playerVars:Object.assign({playsinline:1,controls:0,rel:0},location.protocol.indexOf("http")==0?{origin:location.origin}:{}),events:{
+onReady:()=>{ypReady=true;if(want){want=false;yp.playVideo()}},
+onStateChange:e=>{if(e.data===1){stopMelody();songUI(true)}else if(e.data===2||e.data===0)songUI(false)},
+onError:()=>{ypReady=false;want=false;songUI(false);$("ytl").textContent="Couldn’t play here. Tap to open the song on YouTube";$("ytl").style.fontWeight="700"}}})};
+const ys=document.createElement("script");ys.src="https://www.youtube.com/iframe_api";document.head.appendChild(ys);
+$("playSong").onclick=function(){stopMelody();if(!yp){want=true;this.textContent="Loading…";return}if(!ypReady){want=true;return}songOn?yp.pauseVideo():yp.playVideo()};

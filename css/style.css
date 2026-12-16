@@ -61,3 +61,4 @@ footer{text-align:center;padding:4rem 1rem 6rem;color:var(--soft)}
 #lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 72%)}
 .vin.go{animation-play-state:running}
 .yt{max-width:440px;margin:1.2rem auto 0;aspect-ratio:16/9}.yt:empty{display:none}.yt iframe{width:100%;height:100%;border:0;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+#ytp{position:fixed;left:-9999px;top:0;width:220px;height:220px;opacity:0;pointer-events:none}
