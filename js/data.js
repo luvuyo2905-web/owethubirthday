@@ -3,6 +3,8 @@ const C={
 /* Optional: keep the page locked until a date and time, with a countdown.
    Example (South Africa time): "2026-12-17T00:00:00+02:00". Leave "" for no lock. */
 unlockAt:"",
+/* YouTube video ID of your song (the part after v= in the link) */
+songId:"NCh3rdJ-gEU",
 mem:["The night we met","Our first date","Our first night together","Our first wedding together","Our first weekend getaway","Our first shopping date"],
 photos:[["assets/photos/photo1.jpg","Just us"],["assets/photos/photo2.jpg","Holding on"],["assets/photos/photo3.jpg","Home"],["assets/photos/photo4.jpg","Heart to heart"],["assets/photos/photo5.jpg","Good times"]],
 why:[["Your heart","I love how big your heart is and how much love you have to give."],["Your friendship","You're not just my boyfriend; you're someone I genuinely enjoy doing life with."],["Your thoughtfulness","It's the little things you do that stay with me."],["Your presence","Even when we're doing nothing, having you around feels like enough."],["Your love","I love the way you love me, and I'm grateful that I get to experience it."]],

@@ -18,7 +18,7 @@ assets/photos/    photo1.jpg to photo5.jpg
 - Open `js/data.js`. Everything personal is there: memories, petal reasons, captions and the letter.
 - To swap a photo, replace the file in `assets/photos/` with the same name (photo1.jpg etc.).
 - To add a photo, upload `photo6.jpg` and add a line to `photos:[...]` in `js/data.js`.
-- Song button: the link is in `index.html` (search for `youtube.com/results`).
+- Song: the player uses the YouTube video ID in `js/data.js` (`songId`). To change the song, paste the part after `v=` from any YouTube link. The video must allow embedding.
 - Lock until a date: in `js/data.js` set `unlockAt:"2026-12-17T00:00:00+02:00"`. The page then shows a countdown until then. This is a gentle surprise lock, not security.
 
 ## Put it on GitHub (no coding tools needed)
