@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A letter for you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1b0820">
+<meta name="description" content="A little letter, just for you.">
+<meta property="og:title" content="A letter for you 💌">
+<meta property="og:description" content="Open it when you are ready.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<header class="hero"><div class="in">
+<p class="it" id="pre">A letter for</p><h1 id="nm">Owethu</h1><p id="sub">Tap the seal to open it.</p>
+<svg id="env" viewBox="0 -30 300 250" aria-label="Sealed envelope">
+<rect x="10" y="60" width="280" height="150" rx="8" fill="#e8c4bb"/>
+<g id="pap"><rect x="28" y="45" width="244" height="150" rx="4" fill="#fffaf2"/><text x="150" y="95" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="#a4243b">For my love</text><path d="M60 118h180M60 138h150M60 158h170" stroke="#e9bcc4" stroke-width="2"/></g>
+<path d="M10 210V72l140 78 140-78v138z" fill="#f3dcd2"/>
+<path id="flap" d="M10 60h280L150 150z" fill="#ecc9c3" stroke="#d9a79f"/>
+<g id="seal" tabindex="0" role="button" aria-label="Break the seal"><circle cx="150" cy="146" r="24" fill="#a4243b"/><circle cx="150" cy="146" r="18" fill="none" stroke="#c4506a" stroke-width="2"/><path d="M150 156c-12-8-14-14-9-18 3-2 7-1 9 3 2-4 6-5 9-3 5 4 3 10-9 18z" fill="#f6d5d5"/></g>
+</svg></div></header>
+
+<main id="main" hidden>
+<section><h2>Our stars</h2><p class="lede">Four months, and already a sky full of them. Tap a glowing star.</p>
+<svg id="hs" viewBox="0 0 300 290" aria-label="Stars forming a heart"></svg><div class="card" id="mem" aria-live="polite"><span>Every star here is a night I’d live again.</span></div></section>
+<section><h2>Our story</h2><p class="lede">A few of my favourite moments. Slide to see them.</p><div class="roll" id="roll"></div></section>
+<section><h2>Why I love you</h2><p class="lede">Five petals. Pick each one.</p>
+<svg id="fl" viewBox="0 0 300 300" aria-label="Flower with five petals"></svg><div class="card" id="why" aria-live="polite"><span>Tap a petal.</span></div></section>
+<section><h2>Our song</h2><p class="lede">Turn it up.</p><div class="vin" aria-hidden="true"></div>
+<p class="song">Hey Wena</p><p class="lede" style="margin-bottom:1rem">ya something Soweto</p>
+<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Hey+Wena+ya+something+Soweto">Play our song</a></section>
+<section><h2>Make a wish</h2><p class="lede" id="wl">Four candles, one for every month of us. Blow them out.</p><div id="cake"></div>
+<div id="wb"><textarea id="wt" aria-label="Your wish" placeholder="Write your wish here…"></textarea><br><button class="btn" id="rel" type="button">Release my wish</button></div></section>
+<section><h2>One last thing</h2><p class="lede">It’s sealed with love. Open it when you’re ready.</p><button class="btn" id="open" type="button">Open the letter</button>
+<div class="paper" id="paper" role="region" aria-label="Your letter"></div><p id="big"></p></section>
+<footer><p class="sc" style="font-size:2.2rem;margin:0;color:var(--rose)">Owethu Carl</p><p>Made with all my love, just for you.</p><button class="btn" id="again" type="button">Celebrate again</button></footer>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

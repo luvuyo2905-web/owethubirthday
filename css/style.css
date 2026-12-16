@@ -1,0 +1,60 @@
+:root{--bg:#fdf1ea;--bg2:#f7d3d6;--ink:#3a1530;--soft:#7a4a6a;--card:#fffaf5;--rose:#c93a66;--gold:#b7863a;--line:#e9bcc4;--star:#c93a66;--on:#fffaf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0820;--bg2:#3a1238;--ink:#fbf3ea;--soft:#d9b9c9;--card:#2a0f2d;--rose:#e58aa3;--gold:#e3c08a;--line:#5b2f56;--star:#fbf3ea;--on:#2a0f2d}}
+:root[data-theme="dark"]{--bg:#1b0820;--bg2:#3a1238;--ink:#fbf3ea;--soft:#d9b9c9;--card:#2a0f2d;--rose:#e58aa3;--gold:#e3c08a;--line:#5b2f56;--star:#fbf3ea;--on:#2a0f2d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.3rem/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+h1,h2,.sc{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400}
+#sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fx{z-index:60}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:2rem 1rem;position:relative;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 72%)}
+.in{position:relative;max-width:30rem;width:100%}
+.it{font-style:italic;color:var(--soft);margin:0;font-size:1.4rem}
+h1{font-size:clamp(4.2rem,22vw,8rem);line-height:1;margin:.05em 0;color:var(--rose);text-shadow:0 0 40px color-mix(in srgb,var(--rose) 45%,transparent)}
+#sub{color:var(--soft);margin:0 0 1rem}
+#env{width:min(340px,86vw);overflow:visible;cursor:pointer;filter:drop-shadow(0 18px 30px rgba(0,0,0,.3))}
+#seal{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .5s,opacity .5s;animation:pu 1.8s ease-in-out infinite}
+#seal:focus-visible{outline:3px solid var(--gold)}
+@keyframes pu{50%{transform:scale(1.1)}}
+#flap{transform-origin:150px 60px;transition:transform .9s .3s,opacity .5s 1s}
+#pap{transition:transform 1.2s 1s}
+.open #seal{transform:scale(1.8);opacity:0;animation:none}
+.open #flap{transform:scaleY(-1);opacity:0}
+.open #pap{transform:translateY(-80px)}
+section{max-width:56rem;margin:0 auto;padding:5rem 1.2rem 1rem;text-align:center}
+h2{font-size:clamp(2.8rem,10vw,4.4rem);margin:0;color:var(--rose);line-height:1.1}
+.lede{color:var(--soft);font-style:italic;margin:.2em auto 1.6rem;max-width:32rem}
+.btn{font:700 1.1rem "Cormorant Garamond",Georgia,serif;color:var(--on);background:var(--rose);border:0;border-radius:999px;padding:.7rem 1.7rem;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 6px 18px color-mix(in srgb,var(--rose) 40%,transparent)}
+.btn:focus-visible,.ms:focus-visible,.pt:focus-visible,.candle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#hs{width:min(420px,92vw)}
+.ms{cursor:pointer}.ms circle:first-child{animation:tw 2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:6px 26px 6px 26px;padding:1.1rem 1.4rem;max-width:30rem;margin:1rem auto 0;min-height:4.6rem;display:grid;place-items:center}
+.roll{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.4rem .5rem 2rem;-webkit-overflow-scrolling:touch}
+.pol{flex:0 0 min(250px,70vw);scroll-snap-align:center;background:#fffaf5;color:#3a1530;padding:.8rem .8rem .5rem;margin:0;box-shadow:0 10px 26px rgba(0,0,0,.28);transform:rotate(var(--r))}
+.pol img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.pol figcaption{font:400 1.7rem "Pinyon Script",cursive;padding:.3rem 0}
+#fl{width:min(340px,88vw)}
+.pt{cursor:pointer;transition:transform .5s,opacity .5s}.pt.rd{opacity:.35}
+.vin{width:min(230px,60vw);aspect-ratio:1;border-radius:50%;margin:0 auto 1.2rem;background:repeating-radial-gradient(#150616 0 3px,#2a1030 3px 4px);position:relative;animation:sp 5s linear infinite;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.vin:after{content:"♥";position:absolute;inset:32%;border-radius:50%;background:var(--rose);color:#fffaf5;display:grid;place-items:center;font-size:1.6rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+.song{font:400 2.6rem "Pinyon Script",cursive;margin:0}
+#cake{width:min(280px,76vw);margin:0 auto}#cake svg{width:100%;overflow:visible}
+.candle{cursor:pointer}
+.fm{transform-box:fill-box;transform-origin:50% 100%;animation:fk .5s ease-in-out infinite alternate;transition:opacity .3s}
+.out .fm{opacity:0;animation:none}
+@keyframes fk{to{transform:scale(1.12,.9) rotate(4deg)}}
+#wb{display:none}#wb.on{display:block}
+textarea{width:min(28rem,100%);min-height:5rem;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 1.2rem "Cormorant Garamond",Georgia,serif;padding:.8rem;margin:.8rem 0}
+.lan{position:fixed;left:50%;bottom:-120px;width:70px;height:90px;margin-left:-35px;border-radius:12px 12px 20px 20px;background:linear-gradient(#ffe29a,#ff9f55);box-shadow:0 0 60px 24px rgba(255,170,80,.55);z-index:55;animation:rise 9s ease-in forwards}
+@keyframes rise{to{transform:translate(40px,-130vh) scale(.4);opacity:0}}
+.paper{max-width:38rem;margin:1.5rem auto 0;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:6px 26px 6px 26px;padding:0 1.6rem;max-height:0;overflow:hidden;transition:max-height 1s,padding .5s;font-size:1.3rem;line-height:1.75}
+.paper.open{max-height:none;padding:1.8rem 1.6rem}
+.paper p{margin:0 0 1em;min-height:1.2em}.paper .h{font:400 2.4rem "Pinyon Script",cursive;color:var(--rose)}.paper .e{font-style:italic;color:var(--rose)}
+#big{font:400 clamp(2.4rem,9vw,3.6rem) "Pinyon Script",cursive;color:var(--rose);margin:2rem 0 0;display:none}
+footer{text-align:center;padding:4rem 1rem 6rem;color:var(--soft)}
+#main[hidden]{display:none}#main{animation:fi 1.4s both}
+@keyframes fi{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#lock{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:2rem;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg) 72%)}
